@@ -13,13 +13,13 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#fbf7ef;--ice:#eaf1f8;--white:#fff;--ink:#3b3f48;--muted:#5d6370;--line:#e6dfd0;
   --navy:#24384f;--navy-2:#2f4a68;--sun:#ffc300;--sun-d:#f0b400;--btn-ink:#2b2b2b;--go:#1e7e45;
   --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --script:"Playfair Display",Georgia,serif;
+  --script:"Caveat","Segoe Print","Bradley Hand",cursive;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
   --r:10px;--frame:0 2px 0 #d9cdb5,0 30px 50px -28px rgba(36,56,79,.55);--t:.2s;
 }
@@ -124,6 +124,25 @@ body{margin:0}
 
 .ab5v-foot{padding:var(--s6) 0;text-align:center;font-size:13px;color:var(--muted)}
 .ab5v-foot a{color:var(--muted)}
+
+/* art layer: canvas grain, hand-lettered accents, brush strokes, taped paintings */
+.ab5v{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M3 14C38 7 96 5 197 9c2 1 2 5-1 6C128 14 66 16 6 21c-4 0-6-6-3-7z' fill='%23ffc300' fill-opacity='.85'/%3E%3C/svg%3E");
+  --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V12c22-5 40 2 63-3s41-6 66-1 47 4 70-2 44-5 67 0 45 6 68 1 44-3 66 2v11z' fill='%2324384f'/%3E%3C/svg%3E");
+  position:relative;isolation:isolate}
+.ab5v::before{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;pointer-events:none;z-index:5}
+.ab5v h1 em,.ab5v h2 em,.ab5v .ab5v-turn em{font-family:var(--script);font-style:normal;font-weight:700;font-size:1.3em;line-height:.9;letter-spacing:0;color:inherit;background:var(--brush) no-repeat 0 95%/100% .42em;padding:0 .06em}
+.ab5v .ab5v-kicker{font-family:var(--script);font-size:27px;line-height:1.1;font-weight:700;letter-spacing:0;text-transform:none}
+.ab5v-wall figcaption,.ab5v-feature figcaption b{font-family:var(--script);font-size:23px;font-weight:700}
+.ab5v-framed{position:relative}
+.ab5v-framed::after{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,226,140,.72);box-shadow:0 1px 3px rgba(60,50,30,.15)}
+.ab5v-wall figure:nth-child(even) .ab5v-framed::after,.ab5v-ba figure:last-child .ab5v-framed::after{transform:translateX(-50%) rotate(4deg)}
+.ab5v-watch .ab5v-framed::after{display:none}
+.ab5v-btn,.ab5v-vipps{border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.ab5v-navy,.ab5v-final{position:relative}
+.ab5v-navy::before,.ab5v-final::before{content:"";position:absolute;left:0;right:0;top:-19px;height:20px;background:var(--edge) center/100% 100% no-repeat}
+.ab5v-navy::after,.ab5v-final::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:20px;background:var(--edge) center/100% 100% no-repeat;transform:scaleY(-1);z-index:1}
+.ab5v-final::after{display:none}
 
 @media (max-width:900px){
   .ab5v-hero .ab5v-wrap,.ab5v-duo{grid-template-columns:1fr;gap:var(--s6)}
