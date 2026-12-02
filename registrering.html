@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>AB5 · Registreringsside</title></head><body>
+<!--
+  AB5 Kunstskole, January 2027 round: registration page (traffic from Meta ads).
+  Paste the whole file into one Kartra custom HTML block. Copy is in copy/pages-jan-2027/sider.md.
+  Before going live:
+    1. Replace KARTRA_ADD_LEAD_URL with the add_lead URL of the new Kartra form (Raw HTML of the form).
+       Check that the three hidden UTM fields there are custom_5/6/7; if the new form uses other ids, rename them below.
+    2. In the Kartra form settings, redirect to the VSL page after sign-up.
+    3. Upload img/agita-vintermotiv.jpg to Kartra and replace the relative src.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e8;--surface:#fbfaf6;--white:#fff;--ink:#33364a;--muted:#655f54;--line:#e3dccb;
+  --navy:#2c3550;--terra:#b3563b;--terra-d:#9a4831;--terra-soft:#f1e1d6;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --r:10px;--shadow:0 28px 56px -34px rgba(44,53,80,.55);--t:.2s;
+}
+html{scroll-behavior:smooth}
+body{margin:0}
+.ab5j,.ab5j *{box-sizing:border-box}
+.ab5j{background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-align:left}
+.ab5j :where(img){max-width:100%;display:block}
+.ab5j :where(h1,h2,h3){font-family:var(--serif);color:var(--navy);font-weight:700;margin:0;text-wrap:balance}
+.ab5j :where(h1){font-size:clamp(36px,5vw,58px);line-height:1.06;letter-spacing:-.015em}
+.ab5j :where(h2){font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.ab5j :where(h3){font-size:21px;line-height:1.3}
+.ab5j :where(p,ul,ol){margin:0}
+.ab5j :where(a){color:inherit}
+.ab5j :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+.ab5j-wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+.ab5j-sec{padding:var(--s9) 0}
+.ab5j-sec--light{background:var(--surface);border-block:1px solid var(--line)}
+.ab5j-head{max-width:640px;margin:0 auto var(--s7);text-align:center}
+.ab5j-kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-d);margin-bottom:var(--s3)}
+
+.ab5j-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:var(--s4) var(--s6);border:0;border-radius:var(--r);background:var(--terra);color:var(--white);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 14px 26px -14px rgba(154,72,49,.8);transition:background var(--t),transform var(--t)}
+.ab5j-btn:hover{background:var(--terra-d);transform:translateY(-1px)}
+.ab5j-btn:active{transform:none}
+.ab5j-btn[disabled]{opacity:.7;cursor:progress;transform:none}
+
+/* brand bar */
+.ab5j-bar{border-bottom:1px solid var(--line)}
+.ab5j-bar .ab5j-wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px;font-size:14px;font-weight:600;color:var(--navy)}
+.ab5j-faces{display:flex}
+.ab5j-faces img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--paper)}
+.ab5j-faces img+img{margin-left:-10px}
+
+/* hero */
+.ab5j-hero{padding:var(--s8) 0 var(--s9)}
+.ab5j-hero .ab5j-wrap{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"copy form" "mix form";column-gap:var(--s8);row-gap:var(--s6);align-items:start}
+.ab5j-hero__copy{grid-area:copy}
+.ab5j-hero__sub{font-size:19px;color:var(--muted);margin-top:var(--s5);max-width:44ch}
+.ab5j-proof{margin-top:var(--s5);font-size:15px;font-weight:600;color:var(--navy)}
+
+/* signature: the two mixes */
+.ab5j-mix{grid-area:mix;display:flex;align-items:center;gap:var(--s5);background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);max-width:520px}
+.ab5j-mix__eq{font-family:var(--hand);font-size:30px;line-height:1.1;color:var(--navy);flex:0 0 auto}
+.ab5j-mix__eq b{color:#b03a3a}.ab5j-mix__eq i{font-style:normal;color:#2f4f9e}
+.ab5j-mix__blobs{display:flex;gap:var(--s4);flex:1}
+.ab5j-blob{flex:1;text-align:center;font-family:var(--hand);font-size:24px;color:var(--navy)}
+.ab5j-blob span{display:block;aspect-ratio:1;max-width:96px;margin:0 auto var(--s1);border-radius:46% 54% 50% 50% / 52% 44% 56% 48%}
+.ab5j-blob--mud span{background:radial-gradient(circle at 35% 30%,#8a6a55,#5c4636 70%)}
+.ab5j-blob--pure span{background:radial-gradient(circle at 35% 30%,#8b4fb6,#5b2a86 70%)}
+
+/* form */
+.ab5j-form{grid-area:form;background:var(--white);border-radius:var(--r);border-top:5px solid var(--terra);padding:var(--s6);box-shadow:var(--shadow);scroll-margin-top:var(--s5)}
+.ab5j-form h2{font-size:26px}
+.ab5j-form>p{color:var(--muted);margin:var(--s1) 0 var(--s5);font-size:15px}
+.ab5j-field{margin-bottom:var(--s4)}
+.ab5j-field label{display:block;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:var(--s1)}
+.ab5j-field input{width:100%;min-height:52px;padding:var(--s3) var(--s4);border:1.5px solid #cfc6b3;border-radius:8px;font:17px var(--sans);color:var(--ink);background:var(--white);transition:border-color var(--t)}
+.ab5j-field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(44,53,80,.15)}
+.ab5j-field input:user-invalid{border-color:#b3261e}
+.ab5j-check{display:flex;gap:var(--s3);align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted);margin-bottom:var(--s3);cursor:pointer}
+.ab5j-check input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--navy)}
+.ab5j-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ab5j-form .ab5j-btn{width:100%;margin-top:var(--s3)}
+.ab5j-note{font-size:14px;color:var(--muted);text-align:center;margin-top:var(--s3)}
+
+/* video promises */
+.ab5j-promises{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);counter-reset:p}
+.ab5j-promises li{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:var(--s6) var(--s5);counter-increment:p}
+.ab5j-promises li::before{content:counter(p);display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--terra);margin-bottom:var(--s4)}
+.ab5j-promises h3{margin-bottom:var(--s2)}
+.ab5j-promises p{color:var(--muted);font-size:16px}
+
+/* fit */
+.ab5j-fit{max-width:680px;margin:0 auto;display:grid;gap:var(--s5)}
+.ab5j-fit p{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--navy);padding-left:var(--s5);border-left:3px solid var(--terra-soft)}
+.ab5j-fit__end{text-align:center;margin-top:var(--s6);color:var(--muted);font-size:18px}
+
+/* about */
+.ab5j-about{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s8);align-items:center}
+.ab5j-about img{border-radius:var(--r);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+.ab5j-about p{margin-top:var(--s4);font-size:18px}
+
+/* final */
+.ab5j-final{text-align:center;padding:var(--s9) 0}
+.ab5j-final h2{margin-bottom:var(--s5)}
+
+.ab5j-foot{padding:var(--s6) 0;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.ab5j-foot a{color:var(--muted)}
+
+@media (max-width:900px){
+  .ab5j-hero .ab5j-wrap{grid-template-columns:1fr;grid-template-areas:"copy" "form" "mix"}
+  .ab5j-promises,.ab5j-about{grid-template-columns:1fr}
+  .ab5j-about img{aspect-ratio:4/3}
+}
+@media (max-width:640px){
+  .ab5j{font-size:16px}
+  .ab5j-sec,.ab5j-final{padding:var(--s8) 0}
+  .ab5j-hero{padding:var(--s6) 0 var(--s8)}
+  .ab5j-wrap{padding:0 var(--s4)}
+  .ab5j-hero__sub{font-size:17px}
+  .ab5j-form{padding:var(--s5) var(--s4)}
+  .ab5j-mix{flex-direction:column;align-items:stretch;text-align:center}
+  .ab5j-fit p{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ab5j *{transition:none!important}}
+</style>
+
+<div class="ab5j">
+
+<div class="ab5j-bar">
+  <div class="ab5j-wrap">
+    <span class="ab5j-faces">
+      <img src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/142059682137549994C34-6FC0-4456-BA05-0C5898073C1F_1_105_c.jpeg" alt="">
+      <img src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/4030733618668D570AE-933F-4ABE-9C6C-26F06CE77784_1_105_c.jpeg" alt="">
+    </span>
+    AB5 Kunstskole · Agita og Bjørn
+  </div>
+</div>
+
+<main>
+
+<section class="ab5j-hero">
+  <div class="ab5j-wrap">
+    <div class="ab5j-hero__copy">
+      <span class="ab5j-kicker">Gratis video fra AB5 Kunstskole</span>
+      <h1>Hvorfor blir fargene grumsete?</h1>
+      <p class="ab5j-hero__sub">Se Agita blande det rett foran deg i en gratis video. Du får se hvorfor rødt og blått så ofte blir brunt, og de fem stegene vi bruker fra hvitt lerret til ferdig maleri.</p>
+      <p class="ab5j-proof">Over 1000 malere har lært AB5-metoden</p>
+    </div>
+
+    <div class="ab5j-mix" aria-label="Rødt og blått blandet to ganger: én gang grumsete brunt, én gang ren lilla">
+      <p class="ab5j-mix__eq"><b>Rødt</b> + <i>blått</i> =</p>
+      <div class="ab5j-mix__blobs" aria-hidden="true">
+        <div class="ab5j-blob ab5j-blob--mud"><span></span>grumsete?</div>
+        <div class="ab5j-blob ab5j-blob--pure"><span></span>ren lilla?</div>
+      </div>
+    </div>
+
+    <form class="ab5j-form" id="ab5j-form" action="KARTRA_ADD_LEAD_URL" method="POST" target="_top">
+      <h2>Se videoen gratis</h2>
+      <p>Skriv navn og e-post, så får du tilgang med en gang.</p>
+      <div class="ab5j-field">
+        <label for="ab5j-name">Fornavn</label>
+        <input id="ab5j-name" type="text" name="first_name" autocomplete="given-name" required>
+      </div>
+      <div class="ab5j-field">
+        <label for="ab5j-email">E-post</label>
+        <input id="ab5j-email" type="email" name="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <label class="ab5j-check"><input type="checkbox" name="gdpr_communications" value="1"><span>Jeg ønsker å motta e-post med inspirasjon og informasjon fra AB5 Kunstskole.</span></label>
+      <label class="ab5j-check"><input type="checkbox" name="gdpr_terms" value="1" required><span>Jeg godtar vilkårene og <a href="https://ab5kunstskole.no/privacy-policy" target="_blank" rel="noopener">personvernerklæringen</a>.</span></label>
+      <input class="ab5j-hp" type="text" name="aaddress_url" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- Ad tracking: filled from the page URL by the script below. name = Kartra custom field id (custom_5 campaign, custom_6 medium = ad set, custom_7 content = ad); data-utm = URL parameter. -->
+      <input type="hidden" name="custom_5" data-utm="utm_campaign">
+      <input type="hidden" name="custom_6" data-utm="utm_medium">
+      <input type="hidden" name="custom_7" data-utm="utm_content">
+      <button class="ab5j-btn" type="submit">Se videoen gratis</button>
+      <p class="ab5j-note">Du får tilgang med en gang. Vi sender også lenken til e-posten din.</p>
+    </form>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-sec--light">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head">
+      <span class="ab5j-kicker">Ca. 25 minutter</span>
+      <h2>Dette får du se i videoen</h2>
+    </div>
+    <ol class="ab5j-promises">
+      <li><h3>Hvorfor fargene blir grumsete</h3><p>Agita blander rødt og blått to ganger. Første gang blir det brunt. Andre gang blir det en ren, dyp lilla. Du ser forskjellen med egne øyne.</p></li>
+      <li><h3>De fem AB5-stegene</h3><p>Rekkefølgen vi bruker fra hvitt lerret til ferdig maleri. Den fungerer på alle motiv: landskap, blomster og dyr.</p></li>
+      <li><h3>Hvorfor det ikke handler om talent</h3><p>Agita kom selv ikke inn på kunstskolen første gang. Hun forteller hva som endret det.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ab5j-sec">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head"><h2>Kjenner du deg igjen?</h2></div>
+    <div class="ab5j-fit">
+      <p>Du har alltid hatt lyst til å male, men tiden har aldri strukket til. Lerretet står fortsatt hvitt.</p>
+      <p>Du har malt før, og så kom livet i veien. Nå vet du ikke helt hvor du skal begynne igjen.</p>
+      <p>Du har gått på kurs, kanskje flere. Du har fått mange tips, men bildene blir likevel ikke slik du ser dem for deg.</p>
+    </div>
+    <p class="ab5j-fit__end">Da er denne videoen for deg. Ta en kopp kaffe, og se den når du har en rolig stund.</p>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-sec--light">
+  <div class="ab5j-wrap ab5j-about">
+    <img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/20251668456735F517AC-C5DC-437E-8D3E-6CEAEAC88728.jpeg" alt="Agita og Bjørn Egelandsdal med et maleri">
+    <div>
+      <span class="ab5j-kicker">AB5 Kunstskole</span>
+      <h2>Hvem er vi?</h2>
+      <p>Vi er Agita og Bjørn, to billedkunstnere som driver AB5 Kunstskole sammen. Agita er kunstpedagog og har undervist i kunst siden 2000. Bjørn har 45 år med maling og lerret bak seg. Over tusen malere har lært metoden vår.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-final">
+  <div class="ab5j-wrap">
+    <h2>Se Agita blande det foran deg</h2>
+    <a class="ab5j-btn" href="#ab5j-form">Se videoen gratis</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="ab5j-foot">© AB5 Kunstskole · Agita og Bjørn Egelandsdal · <a href="https://ab5kunstskole.no/privacy-policy" target="_blank" rel="noopener">Personvernerklæring</a></footer>
+
+<script>
+(function(){
+  // Copy utm_* from the page URL into the hidden form fields. sessionStorage keeps them for reloads and for the VSL page on the same domain.
+  var q=new URLSearchParams(location.search);
+  function init(){
+    document.querySelectorAll('#ab5j-form [data-utm]').forEach(function(el){
+      var k=el.dataset.utm,v=q.get(k);
+      try{if(v)sessionStorage.setItem(k,v);else v=sessionStorage.getItem(k)}catch(e){}
+      if(v)el.value=v.slice(0,200);
+    });
+    var f=document.getElementById('ab5j-form');
+    f.addEventListener('submit',function(){
+      var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Et øyeblikk …';
+      if(window.fbq)fbq('track','Lead');
+    });
+    // Re-enable the button if the visitor comes back with the browser's back button.
+    addEventListener('pageshow',function(){var b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent='Se videoen gratis'});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</div>
+
+</body></html>

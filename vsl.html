@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>AB5 · VSL-side</title></head><body>
+<!--
+  AB5 Kunstskole, January 2027 round: VSL page (after sign-up).
+  Paste the whole file into one Kartra custom HTML block. Copy is in copy/pages-jan-2027/sider.md.
+  The first screen is only the free video. The offer starts at #tilbud and fades in when it scrolls into view
+  (content stays visible without JavaScript). Agita tells viewers in the video to scroll down.
+  Before going live:
+    1. Replace VIMEO_ID with the Vimeo id of the VSL (private, download off).
+    2. Replace KARTRA_CHECKOUT_URL (card) and CHECKOUTJOY_URL (Vipps) with the January checkout links.
+    3. Upload the files in img/ to Kartra and replace the relative src values.
+  Pixel events (only if the Meta pixel is on the page): VideoProgress 25/50/75/95, ViewOffer once, ClickPay per button.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e8;--surface:#fbfaf6;--white:#fff;--ink:#33364a;--muted:#655f54;--line:#e3dccb;
+  --navy:#2c3550;--navy-soft:#c9cee0;--terra:#b3563b;--terra-d:#9a4831;--terra-soft:#f1e1d6;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --r:10px;--shadow:0 28px 56px -34px rgba(44,53,80,.55);--t:.2s;
+}
+html{scroll-behavior:smooth}
+body{margin:0}
+.ab5j,.ab5j *{box-sizing:border-box}
+.ab5j{background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-align:left}
+.ab5j :where(img){max-width:100%;display:block}
+.ab5j :where(h1,h2,h3){font-family:var(--serif);color:var(--navy);font-weight:700;margin:0;text-wrap:balance}
+.ab5j :where(h1){font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.015em}
+.ab5j :where(h2){font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.ab5j :where(h3){font-size:21px;line-height:1.3}
+.ab5j :where(p,ul,ol){margin:0}
+.ab5j :where(a){color:inherit}
+.ab5j :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+.ab5j-wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+.ab5j-narrow{max-width:880px}
+.ab5j-sec{padding:var(--s9) 0}
+.ab5j-sec--light{background:var(--surface);border-block:1px solid var(--line)}
+.ab5j-head{max-width:640px;margin:0 auto var(--s7);text-align:center}
+.ab5j-head p{color:var(--muted);margin-top:var(--s4);font-size:18px}
+.ab5j-kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-d);margin-bottom:var(--s3)}
+
+.ab5j-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:var(--s4) var(--s6);border:0;border-radius:var(--r);background:var(--terra);color:var(--white);font:700 18px/1.2 var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 14px 26px -14px rgba(154,72,49,.8);transition:background var(--t),transform var(--t)}
+.ab5j-btn:hover{background:var(--terra-d);transform:translateY(-1px)}
+.ab5j-btn:active{transform:none}
+
+/* brand bar */
+.ab5j-bar{border-bottom:1px solid var(--line)}
+.ab5j-bar .ab5j-wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px;font-size:14px;font-weight:600;color:var(--navy)}
+.ab5j-faces{display:flex}
+.ab5j-faces img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--paper)}
+.ab5j-faces img+img{margin-left:-10px}
+
+/* video (first screen) */
+.ab5j-watch{padding:var(--s7) 0 var(--s8);text-align:center}
+.ab5j-watch h1{max-width:22ch;margin:0 auto}
+.ab5j-watch__lead{max-width:56ch;margin:var(--s4) auto var(--s6);color:var(--muted);font-size:18px}
+.ab5j-frame{background:var(--white);padding:var(--s3);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+.ab5j-video{position:relative;aspect-ratio:16/9;background:var(--navy);border-radius:6px;overflow:hidden}
+.ab5j-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ab5j-video__todo{position:absolute;inset:0;display:grid;place-content:center;gap:var(--s2);color:var(--white);font-weight:600;padding:var(--s5)}
+.ab5j-video__todo span{font-family:var(--hand);font-size:34px;color:#f3d9c9}
+.ab5j-inside{list-style:none;padding:0;margin:var(--s6) auto 0;max-width:880px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);text-align:left}
+.ab5j-inside li{display:flex;gap:var(--s3);font-size:16px;line-height:1.5}
+.ab5j-inside li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--terra)}
+
+/* offer hero */
+.ab5j-offer{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s8);align-items:center}
+.ab5j-offer__sub{font-size:19px;color:var(--muted);margin:var(--s5) 0}
+.ab5j-facts{list-style:none;padding:0;margin:0 0 var(--s6);display:grid;gap:var(--s3);font-size:17px;font-weight:500}
+.ab5j-facts li{display:flex;gap:var(--s3);align-items:center}
+.ab5j-facts svg{flex:0 0 22px;color:var(--terra)}
+.ab5j-art{position:relative}
+.ab5j-art img{border-radius:var(--r);box-shadow:var(--shadow);width:100%;aspect-ratio:5/6;object-fit:cover}
+.ab5j-tag{position:absolute;font-family:var(--hand);font-size:30px;line-height:1;color:var(--navy);background:var(--paper);padding:var(--s2) var(--s4);border-radius:8px;transform:rotate(-3deg);box-shadow:0 8px 20px -12px rgba(44,53,80,.5)}
+.ab5j-art .ab5j-tag{left:-14px;bottom:24px}
+
+/* photo to painting */
+.ab5j-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);max-width:820px;margin:0 auto;align-items:end}
+.ab5j-pair figure{margin:0;background:var(--white);padding:var(--s3) var(--s3) var(--s4);border-radius:6px;box-shadow:var(--shadow)}
+.ab5j-pair figure:first-child{transform:rotate(-1.5deg)}
+.ab5j-pair figure:last-child{transform:rotate(1.5deg)}
+.ab5j-pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.ab5j-pair figcaption{font-family:var(--hand);font-size:28px;line-height:1;color:var(--navy);text-align:center;margin-top:var(--s3)}
+.ab5j-pair-note{max-width:560px;margin:var(--s7) auto 0;text-align:center;font-size:18px;color:var(--muted)}
+
+/* evenings */
+.ab5j-days{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.ab5j-day{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:var(--s6) var(--s5)}
+.ab5j-day__when{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.ab5j-day h3{margin:var(--s2) 0 var(--s3);font-size:24px}
+.ab5j-day p{color:var(--muted);font-size:16px;margin-bottom:var(--s4)}
+.ab5j-steps{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s4)}
+.ab5j-steps span{font-size:13px;font-weight:600;color:var(--navy);background:#e8ebf3;padding:var(--s1) var(--s3);border-radius:999px}
+.ab5j-ticks{list-style:none;padding:0;display:grid;gap:var(--s2);font-size:16px}
+.ab5j-ticks li{display:flex;gap:var(--s3)}
+.ab5j-ticks li::before{content:"";flex:0 0 7px;height:7px;margin-top:10px;border-radius:50%;background:var(--terra)}
+.ab5j-mind{max-width:640px;margin:var(--s7) auto 0;text-align:center;font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--navy)}
+
+/* testimonials + gallery */
+.ab5j-quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5)}
+.ab5j-quote{margin:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ab5j-quote__art{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ab5j-quote__body{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);flex:1}
+.ab5j-quote blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ink)}
+.ab5j-who{display:flex;align-items:center;gap:var(--s3);margin-top:auto;font-size:15px}
+.ab5j-who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.ab5j-who b{display:block;color:var(--navy)}
+.ab5j-who span{color:var(--muted);font-size:14px}
+.ab5j-gallery-h{text-align:center;margin:var(--s8) 0 var(--s5);font-size:26px}
+.ab5j-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.ab5j-gallery figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ab5j-gallery img{aspect-ratio:1;object-fit:cover;width:100%}
+.ab5j-gallery figcaption{padding:var(--s3) var(--s4);font-size:15px;font-weight:600;color:var(--navy)}
+
+/* price */
+.ab5j-price-card{max-width:760px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--terra);border-radius:var(--r);padding:var(--s7) var(--s7);box-shadow:var(--shadow);text-align:center;scroll-margin-top:var(--s5)}
+.ab5j-price{font-family:var(--serif);font-size:72px;font-weight:700;line-height:1;color:var(--navy);margin:var(--s4) 0 var(--s2)}
+.ab5j-price small{font-size:26px}
+.ab5j-anchor{color:var(--muted);font-size:16px;margin-bottom:var(--s6)}
+.ab5j-stack{list-style:none;padding:0;margin:0 auto var(--s6);max-width:500px;text-align:left;display:grid;gap:var(--s3)}
+.ab5j-stack li{display:flex;gap:var(--s3);align-items:flex-start}
+.ab5j-stack svg{flex:0 0 22px;color:var(--terra);margin-top:3px}
+.ab5j-pay{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap}
+.ab5j-pay .ab5j-btn{min-width:250px}
+.ab5j-vipps{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:250px;padding:var(--s2) var(--s5);border-radius:var(--r);background:#ff5b24;text-decoration:none;transition:transform var(--t),background var(--t)}
+.ab5j-vipps:hover{background:#ec4f1a;transform:translateY(-1px)}
+.ab5j-vipps img{height:30px;width:auto}
+.ab5j-when{margin-top:var(--s4);font-size:15px;color:var(--muted)}
+
+/* how to join */
+.ab5j-how{list-style:none;padding:0;max-width:760px;margin:0 auto;display:grid;gap:var(--s4);counter-reset:h}
+.ab5j-how li{display:flex;gap:var(--s4);align-items:flex-start;font-size:18px;counter-increment:h}
+.ab5j-how li::before{content:counter(h);flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-content:center;background:var(--navy);color:var(--white);font-weight:700;font-size:16px}
+.ab5j-how-note{max-width:760px;margin:var(--s5) auto 0;color:var(--muted);text-align:center}
+
+/* instructors */
+.ab5j-duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.ab5j-ins{display:grid;grid-template-columns:140px 1fr;gap:var(--s5);align-items:start}
+.ab5j-ins img{width:140px;height:170px;object-fit:cover;border-radius:var(--r)}
+.ab5j-role{font-size:15px;color:var(--terra);font-weight:600;margin:var(--s1) 0 var(--s3)}
+.ab5j-ins ul{list-style:none;padding:0;margin:0 0 var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ab5j-ins ul li{font-size:13px;font-weight:600;color:var(--navy);background:#e8ebf3;padding:var(--s1) var(--s3);border-radius:999px}
+.ab5j-ins q{font-family:var(--serif);color:var(--muted);font-size:17px;line-height:1.5}
+
+/* faq */
+.ab5j-faq{max-width:760px;margin:0 auto;display:grid;gap:var(--s3)}
+.ab5j-faq details{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s5)}
+.ab5j-faq summary{cursor:pointer;list-style:none;padding:var(--s4) 0;min-height:56px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.ab5j-faq summary::-webkit-details-marker{display:none}
+.ab5j-faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--terra);transition:transform var(--t)}
+.ab5j-faq details[open] summary::after{transform:rotate(45deg)}
+.ab5j-faq details p{padding:0 0 var(--s5);color:var(--muted)}
+
+/* final */
+.ab5j-final{background:var(--navy);color:var(--white);text-align:center;padding:var(--s9) 0}
+.ab5j-final h2{color:var(--white);max-width:20ch;margin:0 auto}
+.ab5j-final p{color:#dde0ec;max-width:52ch;margin:var(--s4) auto var(--s6);font-size:18px}
+.ab5j-final .ab5j-when{color:var(--navy-soft)}
+
+.ab5j-foot{padding:var(--s6) 0;text-align:center;font-size:13px;color:var(--muted)}
+.ab5j-foot a{color:var(--muted)}
+
+/* reveal on scroll: only when the script runs, so the offer is never lost without JavaScript */
+.ab5j-js .ab5j-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ab5j-js .ab5j-reveal.is-in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .ab5j-offer,.ab5j-duo{grid-template-columns:1fr}
+  .ab5j-art{order:-1;max-width:520px}
+  .ab5j-art img{aspect-ratio:4/3}
+  .ab5j-days,.ab5j-quotes,.ab5j-inside{grid-template-columns:1fr}
+  .ab5j-gallery{gap:var(--s2)}
+  .ab5j-gallery figcaption{font-size:13px;padding:var(--s2)}
+}
+@media (max-width:640px){
+  .ab5j{font-size:16px}
+  .ab5j-sec,.ab5j-final{padding:var(--s8) 0}
+  .ab5j-wrap{padding:0 var(--s4)}
+  .ab5j-watch{padding:var(--s5) 0 var(--s7)}
+  .ab5j-watch__lead{font-size:16px;margin-bottom:var(--s5)}
+  .ab5j-frame{padding:var(--s2);margin:0 calc(-1 * var(--s2))}
+  .ab5j-offer__sub{font-size:17px}
+  .ab5j-offer .ab5j-btn,.ab5j-pay .ab5j-btn,.ab5j-vipps{width:100%}
+  .ab5j-pair{gap:var(--s3)}
+  .ab5j-pair figcaption{font-size:22px}
+  .ab5j-price-card{padding:var(--s6) var(--s4)}
+  .ab5j-price{font-size:60px}
+  .ab5j-ins{grid-template-columns:96px 1fr;gap:var(--s4)}
+  .ab5j-ins img{width:96px;height:120px}
+  .ab5j-mind{font-size:19px}
+  .ab5j-how li{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ab5j *{transition:none!important}
+  .ab5j-js .ab5j-reveal{opacity:1;transform:none}
+}
+</style>
+
+<div class="ab5j" id="ab5j">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ab5j-i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="ab5j-i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></g></symbol>
+  <symbol id="ab5j-i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="ab5j-i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></g></symbol>
+</svg>
+
+<div class="ab5j-bar">
+  <div class="ab5j-wrap">
+    <span class="ab5j-faces">
+      <img src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/142059682137549994C34-6FC0-4456-BA05-0C5898073C1F_1_105_c.jpeg" alt="">
+      <img src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/4030733618668D570AE-933F-4ABE-9C6C-26F06CE77784_1_105_c.jpeg" alt="">
+    </span>
+    AB5 Kunstskole · Agita og Bjørn
+  </div>
+</div>
+
+<main>
+
+<!-- FIRST SCREEN: the free video only -->
+<section class="ab5j-watch">
+  <div class="ab5j-wrap ab5j-narrow">
+    <span class="ab5j-kicker">Din gratis video</span>
+    <h1>Hvorfor blir fargene grumsete? Se Agita blande det foran deg</h1>
+    <p class="ab5j-watch__lead">Så fint at du er her. Finn en god stol, ta gjerne en kopp kaffe, og legg bort telefonen. Videoen tar rundt 25 minutter.</p>
+    <div class="ab5j-frame">
+      <div class="ab5j-video" id="ab5j-video" data-vimeo-id="VIMEO_ID"></div>
+    </div>
+    <ul class="ab5j-inside" aria-label="I videoen ser du">
+      <li>Hvorfor fargene blir grumsete, selv når du gjør som du har lært</li>
+      <li>De fem AB5-stegene, fra hvitt lerret til ferdig maleri</li>
+      <li>Hvordan du kan male sammen med oss tre kvelder i januar</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OFFER: everything below fades in on scroll -->
+<section class="ab5j-sec ab5j-sec--light ab5j-reveal" id="tilbud">
+  <div class="ab5j-wrap ab5j-offer">
+    <div>
+      <span class="ab5j-kicker">Bli med på workshopen</span>
+      <h2>Fra et vanlig foto til et vakkert vintermotiv, på 3 kvelder</h2>
+      <p class="ab5j-offer__sub">Selv om du aldri har malt før. Agita og Bjørn viser deg hvert steg, fra hvitt lerret til et ferdig maleri du har lyst til å henge opp.</p>
+      <ul class="ab5j-facts">
+        <li><svg width="22" height="22"><use href="#ab5j-i-cal"/></svg>Mandag 18. – onsdag 20. januar</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-clock"/></svg>Kl. 19:00, ca. 1,5–2 timer hver kveld</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-cam"/></svg>Direkte på Zoom, hjemme fra stua</li>
+      </ul>
+      <a class="ab5j-btn" href="#betaling">Ja, jeg vil ha billett til 249 kr</a>
+    </div>
+    <div class="ab5j-art">
+      <img loading="lazy" src="img/agita-vintermotiv.jpg" alt="Agitas vintermaleri: et snødekt grantre ved en elv i vinterlys">
+      <span class="ab5j-tag">Dette maler du</span>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head">
+      <h2>Fra et vanlig foto til et bilde som synger</h2>
+    </div>
+    <div class="ab5j-pair">
+      <figure><img loading="lazy" src="img/motivet-foto.jpg" alt="Fotografiet maleriet bygger på: grantrær og en elv i rim og snø"><figcaption>Motivet</figcaption></figure>
+      <figure><img loading="lazy" src="img/agita-vintermotiv.jpg" alt="Agitas maleri av det samme motivet"><figcaption>Agitas maleri</figcaption></figure>
+    </div>
+    <p class="ab5j-pair-note">Dette er motivet vi maler sammen. Du lærer å se det som Agita ser det, og bygge det opp steg for steg.</p>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-sec--light ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head">
+      <span class="ab5j-kicker">AB5-metoden, kveld for kveld</span>
+      <h2>Tre kvelder. Ett ferdig maleri.</h2>
+      <p>Hver kveld bygger på den forrige. Du maler sammen med oss og ser bildet vokse fram.</p>
+    </div>
+    <div class="ab5j-days">
+      <article class="ab5j-day">
+        <div class="ab5j-day__when">Mandag 18. januar · kl. 19:00</div>
+        <h3>Grunnlaget</h3>
+        <p>Du starter med et hvitt lerret. Vi begynner med å se, før du rører en farge. Hvor skal motivet ligge? Hvor skal blikket ditt gå?</p>
+        <div class="ab5j-steps"><span>Steg 1 · Helhet</span><span>Steg 2 · Dybde</span></div>
+        <ul class="ab5j-ticks">
+          <li>Komposisjon i en liten skisse først</li>
+          <li>Valørskisse: lyst og mørkt, med bare én farge</li>
+          <li>Du står aldri foran et hvitt lerret og lurer på hvor du skal begynne</li>
+        </ul>
+      </article>
+      <article class="ab5j-day">
+        <div class="ab5j-day__when">Tirsdag 19. januar · kl. 19:00</div>
+        <h3>Farger og dybde</h3>
+        <p>Her får du fortsettelsen på det du så på paletten i videoen.</p>
+        <div class="ab5j-steps"><span>Steg 3 · Farger</span><span>Steg 4 · Uttrykk</span></div>
+        <ul class="ab5j-ticks">
+          <li>Fargeblandinger som stemmer, uten gjetting</li>
+          <li>Midtplan, forgrunn og atmosfærisk perspektiv</li>
+          <li>Penselstrøk som gir følelse</li>
+        </ul>
+      </article>
+      <article class="ab5j-day">
+        <div class="ab5j-day__when">Onsdag 20. januar · kl. 19:00</div>
+        <h3>Liv og detaljer</h3>
+        <p>Lyset i snøen, fokuset og de små detaljene som får bildet til å leve.</p>
+        <div class="ab5j-steps"><span>Steg 5 · Liv</span></div>
+        <ul class="ab5j-ticks">
+          <li>Fokus og prikken over i-en</li>
+          <li>Spørsmål og svar med Agita og Bjørn</li>
+          <li>Du stopper opp og ser på bildet ditt</li>
+        </ul>
+      </article>
+    </div>
+    <p class="ab5j-mind">Alle tre kveldene jobber vi også med hvordan du tenker mens du maler. Hvordan du snakker til deg selv når det blir vanskelig. Det er like viktig som penselen.</p>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head">
+      <span class="ab5j-kicker">Fra elevene våre</span>
+      <h2>«Jeg var usikker på om dette var noe for meg»</h2>
+      <p>De har lært AB5-metoden hos oss. Mange av dem var usikre på om de fikk det til.</p>
+    </div>
+    <div class="ab5j-quotes">
+      <figure class="ab5j-quote">
+        <img class="ab5j-quote__art" loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/75796566209Kartra_Assets__14_.png" alt="Maleri av Turid Vedde Gulbrandsen">
+        <div class="ab5j-quote__body">
+          <blockquote>«Jeg var usikker på om dette kurset var noe for meg, men det viste seg å være et veldig godt valg. … Agita og Bjørn skaper et trygt, inspirerende og avslappet læringsmiljø.»</blockquote>
+          <figcaption class="ab5j-who"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/380576302462Kartra_Page_Assets__44_.png" alt=""><div><b>Turid Vedde Gulbrandsen</b><span>Elev hos AB5</span></div></figcaption>
+        </div>
+      </figure>
+      <figure class="ab5j-quote">
+        <img class="ab5j-quote__art" loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/256583043Kartra_Assets__13_.png" alt="Maleri av Liv Rigmor Sølland">
+        <div class="ab5j-quote__body">
+          <blockquote>«Jeg kunne lite fra tidligere og fikk aldri helt til det jeg ønsket. Nå har jeg fått verktøy som gjør at jeg kan jobbe videre på egen hånd.»</blockquote>
+          <figcaption class="ab5j-who"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/340689131225Kartra_Page_Assets__48_.png" alt=""><div><b>Liv Rigmor Sølland</b><span>Elev hos AB5</span></div></figcaption>
+        </div>
+      </figure>
+      <figure class="ab5j-quote">
+        <img class="ab5j-quote__art" loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/1065754158841Design_uten_navn__34_.png" alt="Maleri av Synneve Busengdal">
+        <div class="ab5j-quote__body">
+          <blockquote>«Komposisjon var alltid mitt problem. Nå vet jeg nøyaktig hvordan jeg skal bygge et bilde.»</blockquote>
+          <figcaption class="ab5j-who"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/903982776119Kartra_Page_Assets__51_.png" alt=""><div><b>Synneve Busengdal</b><span>Elev hos AB5</span></div></figcaption>
+        </div>
+      </figure>
+      <figure class="ab5j-quote">
+        <img class="ab5j-quote__art" loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/393939104143Design_uten_navn__30_.png" alt="Maleri av Nina Bradova">
+        <div class="ab5j-quote__body">
+          <blockquote>«Jeg har fått enormt gnist og vinger … Jeg må male hver dag nå, klarer ikke å la være den gleden.»</blockquote>
+          <figcaption class="ab5j-who"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/13713235065Kartra_Page_Assets__49_.png" alt=""><div><b>Nina Bradova</b><span>Elev hos AB5</span></div></figcaption>
+        </div>
+      </figure>
+    </div>
+    <h3 class="ab5j-gallery-h">Malt av tidligere deltakere</h3>
+    <div class="ab5j-gallery">
+      <figure><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/31061846_1784710134QBHIngrid.jpg" alt="Maleri av Ingrid Margrethe R. Arnesen"><figcaption>Ingrid Margrethe</figcaption></figure>
+      <figure><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/31061845_1784710131CFSSolveig.jpg" alt="Maleri av Solveig Arnstein Rudshavn Hvammen"><figcaption>Solveig</figcaption></figure>
+      <figure><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/31061844_1784710129uteLiv_Gunn.jpg" alt="Maleri av Liv Gunn Strand"><figcaption>Liv Gunn</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-sec--light ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-price-card" id="betaling">
+      <span class="ab5j-kicker">Sikre plassen din</span>
+      <h2>Alt dette for prisen av en pizza</h2>
+      <div class="ab5j-price">249 <small>kr</small></div>
+      <p class="ab5j-anchor">En tredagers maleworkshop på et atelier koster ofte 5 000 kr eller mer. Og så kommer reisen på toppen.</p>
+      <ul class="ab5j-stack">
+        <li><svg width="22" height="22"><use href="#ab5j-i-check"/></svg>3 direktesendte malekvelder på Zoom, ca. 1,5–2 timer hver</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-check"/></svg>Et ferdig maleri du har lyst til å henge opp</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-check"/></svg>AB5-metoden: fem steg du kan bruke på alle motiv</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-check"/></svg>Still spørsmål underveis, Agita og Bjørn svarer direkte</li>
+        <li><svg width="22" height="22"><use href="#ab5j-i-check"/></svg>Enkel materialliste og 10 % rabatt hos Kunstpalett</li>
+      </ul>
+      <div class="ab5j-pay">
+        <a class="ab5j-btn" href="KARTRA_CHECKOUT_URL" data-utm-link data-pay="kort">Betal med kort – 249 kr</a>
+        <a class="ab5j-vipps" href="CHECKOUTJOY_URL" data-utm-link data-pay="vipps" aria-label="Betal med Vipps – 249 kr"><img src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/39704505712vipps_pay__2_.png" alt=""></a>
+      </div>
+      <p class="ab5j-when">Mandag 18. – onsdag 20. januar · kl. 19:00 · Ingen skjulte kostnader</p>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head"><h2>Slik blir du med</h2></div>
+    <ol class="ab5j-how">
+      <li>Velg kort eller Vipps, og betal 249 kr.</li>
+      <li>Du får en e-post med materiallisten og det du trenger for å komme inn på Zoom.</li>
+      <li>Vi minner deg på det før vi begynner. Du må ikke kunne noe teknisk.</li>
+    </ol>
+    <p class="ab5j-how-note">Står du fast, svarer du bare på e-posten fra oss. Så møtes vi foran lerretet.</p>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-sec--light ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head">
+      <span class="ab5j-kicker">Dine instruktører</span>
+      <h2>To kunstnere som har malt i flere tiår</h2>
+    </div>
+    <div class="ab5j-duo">
+      <div class="ab5j-ins">
+        <img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/142059682137549994C34-6FC0-4456-BA05-0C5898073C1F_1_105_c.jpeg" alt="Agita Egelandsdal">
+        <div>
+          <h3>Agita Egelandsdal</h3>
+          <div class="ab5j-role">Billedkunstner og kunstpedagog</div>
+          <ul><li>Kunstpedagog siden 2000</li><li>Jurert utstiller: Kunst Rett Vest</li><li>Debututstilling: utsolgt</li></ul>
+          <q>Det fineste øyeblikket er når en elev ser på maleriet sitt og sier: ‘Jeg visste ikke at jeg kunne dette.’</q>
+        </div>
+      </div>
+      <div class="ab5j-ins">
+        <img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/4030733618668D570AE-933F-4ABE-9C6C-26F06CE77784_1_105_c.jpeg" alt="Bjørn Egelandsdal">
+        <div>
+          <h3>Bjørn Egelandsdal</h3>
+          <div class="ab5j-role">Billedkunstner og akryl-ekspert</div>
+          <ul><li>45 års erfaring</li><li>Har levd av kunsten sin</li><li>Omtalt på TV 2</li></ul>
+          <q>Folk tror de trenger talent. De trenger bare noen som ser det de ikke ser selv ennå.</q>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-sec ab5j-reveal">
+  <div class="ab5j-wrap">
+    <div class="ab5j-head"><h2>Ofte stilte spørsmål</h2></div>
+    <div class="ab5j-faq">
+      <details><summary>Må jeg ha malt før?</summary><p>Nei. Da er du hjertelig velkommen, og du slipper å lære bort gamle vaner. Vi tar det steg for steg. Solveig var 80 år da hun begynte hos oss, og etterpå sa hun: Hvorfor har jeg ikke gjort dette før?</p></details>
+      <details><summary>Hva trenger jeg av utstyr?</summary><p>Et lerret, noen akryl- eller oljefarger og et par pensler. Har du malt før, har du sannsynligvis det meste hjemme. Du får en enkel liste rett etter påmelding, med 10 % rabatt hos Kunstpalett. Er du usikker, hjelper Bjørn deg.</p></details>
+      <details><summary>Jeg har ikke tid.</summary><p>Tre kvelder, rundt halvannen til to timer. Du må ikke male i samme tempo som oss. Mange følger med, skriver ned og maler i fred og ro dagen etter.</p></details>
+      <details><summary>Hva om jeg ikke får det til?</summary><p>Du kommer til å gjøre feil. Det gjør vi også. Du kan spørre oss underveis, så står du ikke alene med det. Det verste som kan skje, er at du har brukt 249 kroner og tre kvelder på å male. Det finnes verre kvelder.</p></details>
+      <details><summary>Hvordan foregår det?</summary><p>Vi maler sammen direkte på Zoom, kl. 19:00 alle tre kveldene. Du får lenken på e-post etter påmelding.</p></details>
+      <details><summary>Er 249 kr den endelige prisen?</summary><p>Ja. Ingen skjulte kostnader og ingen bindingstid.</p></details>
+      <details><summary>Hva om jeg ikke blir fornøyd?</summary><p>Ta kontakt med oss, så finner vi en løsning.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ab5j-final ab5j-reveal">
+  <div class="ab5j-wrap">
+    <h2>Tre kvelder til et maleri du er stolt av</h2>
+    <p>Du har tenkt på det lenge nok. Vi starter mandag 18. januar kl. 19:00, og vi gleder oss til å male sammen med deg.</p>
+    <a class="ab5j-btn" href="#betaling">Ja, jeg vil ha billett til 249 kr</a>
+    <p class="ab5j-when">Mandag 18. – onsdag 20. januar · kl. 19:00 · online på Zoom</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="ab5j-foot">© AB5 Kunstskole · Agita og Bjørn Egelandsdal · <a href="https://ab5kunstskole.no/privacy-policy" target="_blank" rel="noopener">Personvernerklæring</a></footer>
+
+<script>
+(function(){
+  var root=document.getElementById('ab5j');
+  function px(name,data){if(window.fbq)fbq('trackCustom',name,data||{})}
+
+  // UTMs: from this URL, else from the registration page (sessionStorage, same domain). Added to both pay links.
+  function utms(){
+    var q=new URLSearchParams(location.search),out={};
+    ['utm_campaign','utm_medium','utm_content','utm_source','utm_term'].forEach(function(k){
+      var v=q.get(k);
+      try{if(v)sessionStorage.setItem(k,v);else v=sessionStorage.getItem(k)}catch(e){}
+      if(v)out[k]=v.slice(0,200);
+    });
+    return out;
+  }
+  function tagLinks(){
+    var u=utms();
+    root.querySelectorAll('a[data-utm-link]').forEach(function(a){
+      try{
+        var url=new URL(a.getAttribute('href'),location.href);
+        Object.keys(u).forEach(function(k){if(!url.searchParams.has(k))url.searchParams.set(k,u[k])});
+        a.href=url.toString();
+      }catch(e){}
+      a.addEventListener('click',function(){px('ClickPay',{method:a.dataset.pay})});
+    });
+  }
+
+  // Video: Vimeo embed, progress events at 25/50/75/95 %.
+  function video(){
+    var box=document.getElementById('ab5j-video'),id=box.dataset.vimeoId;
+    if(!/^\d+$/.test(id)){box.innerHTML='<div class="ab5j-video__todo"><span>Videoen kommer her</span>Sett inn Vimeo-id i data-vimeo-id</div>';return}
+    box.innerHTML='<iframe src="https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Gratis video fra Agita og Bjørn"></iframe>';
+    var s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';s.async=true;
+    s.onload=function(){
+      var p=new Vimeo.Player(box.querySelector('iframe')),sent={};
+      p.on('timeupdate',function(d){
+        [25,50,75,95].forEach(function(m){if(d.percent*100>=m&&!sent[m]){sent[m]=1;px('VideoProgress',{percent:m})}});
+      });
+    };
+    document.head.appendChild(s);
+  }
+
+  // Offer fades in on scroll. ViewOffer fires once, the first time the offer is on screen.
+  function reveal(){
+    var els=root.querySelectorAll('.ab5j-reveal'),offer=document.getElementById('tilbud'),seen=false;
+    if(!('IntersectionObserver' in window))return;
+    root.classList.add('ab5j-js');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.classList.add('is-in');io.unobserve(e.target);
+        if(e.target===offer&&!seen){seen=true;px('ViewOffer')}
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+    // A link to #betaling or #tilbud jumps past the fade: show everything at once.
+    if(/^#(betaling|tilbud)$/.test(location.hash))els.forEach(function(el){el.classList.add('is-in')});
+  }
+
+  function init(){tagLinks();video();reveal()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</div>
+
+</body></html>
