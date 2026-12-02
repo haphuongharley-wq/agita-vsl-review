@@ -9,6 +9,7 @@
     1. Replace KARTRA_ADD_LEAD_URL with the add_lead URL of the new Kartra form (Raw HTML of the form).
        Check that the three hidden UTM fields there are custom_5/6/7; if the new form uses other ids, rename them below.
     2. In the Kartra form settings, redirect to the VSL page after sign-up.
+    3. Upload img/for-amatormaleri.jpg to Kartra and replace the img/ path with its Kartra URL.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,14 +81,20 @@ body{margin:0}
 .ab5v-note{font-size:14px;color:var(--muted);text-align:center;margin-top:var(--s3)}
 
 /* what you see */
-.ab5v-see{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
-.ab5v-see li{background:var(--white);border-radius:var(--r);padding:var(--s6) var(--s5);box-shadow:0 24px 48px -38px rgba(36,56,79,.6);border-top:4px solid var(--sun)}
-.ab5v-see h3{margin-bottom:var(--s2)}
-.ab5v-see p{color:var(--muted);font-size:16px}
+.ab5v-mix{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);max-width:860px;margin:0 auto}
+.ab5v-mix figure{margin:0;background:var(--paper);border-radius:var(--r);padding:var(--s6) var(--s5);text-align:center}
+.ab5v-mix__row{display:flex;align-items:center;justify-content:center;gap:var(--s3);font:800 28px/1 var(--sans);color:var(--muted)}
+.ab5v-blob{display:block;width:64px;height:56px;border-radius:58% 42% 55% 45%/52% 60% 40% 48%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.4),transparent 38%),var(--c);box-shadow:inset -6px -8px 14px rgba(0,0,0,.22)}
+.ab5v-blob--out{width:96px;height:84px;border-radius:46% 54% 42% 58%/58% 44% 56% 42%}
+.ab5v-mix figcaption{margin-top:var(--s4);font-weight:800;font-size:20px;color:var(--navy)}
+.ab5v-mix figcaption span{display:block;font-weight:500;font-size:15px;color:var(--muted)}
+.ab5v-promise{list-style:none;padding:0;margin:var(--s6) auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2)}
+.ab5v-promise li{background:var(--ice);color:var(--navy);font-weight:700;font-size:15px;border-radius:999px;padding:var(--s2) var(--s4)}
 
 /* before / after */
 .ab5v-ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);max-width:900px;margin:0 auto;align-items:start}
 .ab5v-ba figure{margin:0}
+.ab5v-ba img{aspect-ratio:4/5;object-fit:cover}
 .ab5v-ba figcaption{margin-top:var(--s4);text-align:center}
 .ab5v-ba figcaption b{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:var(--s1) var(--s3);border-radius:999px;background:#e4e1da;color:var(--ink)}
 .ab5v-ba figure:last-child figcaption b{background:var(--navy);color:var(--white)}
@@ -124,7 +131,6 @@ body{margin:0}
   .ab5v-hero__art{margin:0 calc(-1 * var(--s5))}
   .ab5v-hero__art img{border-radius:0;aspect-ratio:5/4;box-shadow:none}
   .ab5v-hero__badge{right:var(--s4);bottom:var(--s4)}
-  .ab5v-see{grid-template-columns:1fr}
   .ab5v-wall{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
@@ -135,6 +141,10 @@ body{margin:0}
   .ab5v-hero__sub{font-size:17px}
   .ab5v-form{padding:var(--s5) var(--s4)}
   .ab5v-ba{gap:var(--s3)}
+  .ab5v-mix{grid-template-columns:1fr;gap:var(--s3)}
+  .ab5v-mix figure{padding:var(--s5) var(--s3)}
+  .ab5v-blob{width:56px;height:50px}
+  .ab5v-blob--out{width:80px;height:70px}
   .ab5v-ba figcaption span{display:none}
   .ab5v-framed{padding:var(--s2)}
   .ab5v-wall{gap:var(--s5) var(--s3)}
@@ -154,12 +164,11 @@ body{margin:0}
     <div>
       <span class="ab5v-kicker">Gratis video fra Agita og Bjørn</span>
       <h1>Hvorfor blir fargene <em>grumsete?</em></h1>
-      <p class="ab5v-hero__sub">Se Agita blande det rett foran deg. Du får se hvorfor rødt og blått så ofte blir brunt, og de fem stegene vi bruker fra hvitt lerret til ferdig maleri.</p>
+      <p class="ab5v-hero__sub">Se Agita blande det foran deg, og få de fem stegene fra hvitt lerret til ferdig maleri.</p>
 
       <form class="ab5v-form" id="ab5v-form" action="KARTRA_ADD_LEAD_URL" method="POST" target="_top">
         <h2>Se videoen gratis</h2>
-        <p>Skriv navn og e-post, så får du tilgang med en gang.</p>
-        <div class="ab5v-field">
+                <div class="ab5v-field">
           <label for="ab5v-name">Fornavn</label>
           <input id="ab5v-name" type="text" name="first_name" autocomplete="given-name" required>
         </div>
@@ -175,7 +184,7 @@ body{margin:0}
         <input type="hidden" name="custom_6" data-utm="utm_medium">
         <input type="hidden" name="custom_7" data-utm="utm_content">
         <button class="ab5v-btn" type="submit">Se videoen gratis</button>
-        <p class="ab5v-note">Du får tilgang med en gang. Vi sender også lenken til e-posten din.</p>
+        <p class="ab5v-note">Du får lenken med en gang, også på e-post.</p>
       </form>
     </div>
   </div>
@@ -184,13 +193,24 @@ body{margin:0}
 <section class="ab5v-sec ab5v-sec--white">
   <div class="ab5v-wrap">
     <div class="ab5v-head">
-      <span class="ab5v-kicker">I videoen</span>
-      <h2>Dette får du se</h2>
+      <span class="ab5v-kicker">Fra videoen</span>
+      <h2>Rød + blå = lilla? <em>Ikke alltid.</em></h2>
+      <p>Samme to farger, blandet to ganger.</p>
     </div>
-    <ul class="ab5v-see">
-      <li><h3>Hvorfor fargene blir grumsete</h3><p>Agita blander rødt og blått to ganger. Første gang blir det brunt. Andre gang blir det en ren, dyp lilla. Du ser forskjellen med egne øyne.</p></li>
-      <li><h3>De fem AB5-stegene</h3><p>Rekkefølgen vi bruker fra hvitt lerret til ferdig maleri. Den fungerer på alle motiv: landskap, blomster og dyr.</p></li>
-      <li><h3>Det er ikke talent du mangler</h3><p>Agita kom selv ikke inn på kunstskolen første gang. Hun forteller hva som endret det.</p></li>
+    <div class="ab5v-mix">
+      <figure>
+        <div class="ab5v-mix__row" aria-hidden="true"><i class="ab5v-blob" style="--c:#e0452b"></i>+<i class="ab5v-blob" style="--c:#2b4aa8"></i>=<i class="ab5v-blob ab5v-blob--out" style="--c:#5e4741"></i></div>
+        <figcaption>Første gang<span>Brun og grumsete</span></figcaption>
+      </figure>
+      <figure>
+        <div class="ab5v-mix__row" aria-hidden="true"><i class="ab5v-blob" style="--c:#b0244f"></i>+<i class="ab5v-blob" style="--c:#25358f"></i>=<i class="ab5v-blob ab5v-blob--out" style="--c:#6b2f8f"></i></div>
+        <figcaption>Andre gang<span>Ren, dyp lilla</span></figcaption>
+      </figure>
+    </div>
+    <ul class="ab5v-promise" aria-label="I videoen">
+      <li>Hvorfor fargene blir grumsete</li>
+      <li>Agitas enkle fargeblandingsmetode</li>
+      <li>De fem AB5-stegene</li>
     </ul>
   </div>
 </section>
@@ -199,12 +219,11 @@ body{margin:0}
   <div class="ab5v-wrap">
     <div class="ab5v-head">
       <span class="ab5v-kicker">Samme motiv</span>
-      <h2>Fra kjedelig bilde til <em>vakkert maleri</em></h2>
-      <p>Bildet blir flatt. Fargene blir grumsete. Snøen blir grå. Det er ikke talent du mangler. Det er rekkefølgen.</p>
+      <h2>Fra flatt bilde til <em>vakkert maleri</em></h2>
     </div>
     <div class="ab5v-ba">
       <figure>
-        <div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/1141669973548E6CD98DD-16CB-4241-A470-4B02AE5F9A19_1_201_a.jpeg" alt="Før: et flatt vinterbilde med grantrær og elv"></div>
+        <div class="ab5v-framed"><img loading="lazy" src="img/for-amatormaleri.jpg" alt="Før: et flatt, grått vinterbilde med grantre og elv"></div>
         <figcaption><b>Før</b><span>Flatt, ingen dybde</span></figcaption>
       </figure>
       <figure>
@@ -213,7 +232,7 @@ body{margin:0}
       </figure>
     </div>
     <div class="ab5v-ba-cta">
-      <p>Hva er forskjellen? Det viser Agita deg i videoen.</p>
+      <p>Forskjellen viser Agita i videoen.</p>
       <a class="ab5v-btn" href="#ab5v-form">Se videoen gratis</a>
     </div>
   </div>
@@ -224,7 +243,6 @@ body{margin:0}
     <div class="ab5v-head">
       <span class="ab5v-kicker">Elever hos AB5 Kunstskole</span>
       <h2>Malt av <em>elevene våre</em></h2>
-      <p>Mange av dem trodde ikke de kunne male. Alle begynte et sted.</p>
     </div>
     <div class="ab5v-wall">
       <figure><div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/1093144368629Lone_Breiseth.jpg" alt="Vintermaleri av Lone Breiseth"></div><figcaption>Lone Breiseth</figcaption></figure>
@@ -244,16 +262,16 @@ body{margin:0}
       <span class="ab5v-kicker">Hvem er vi?</span>
       <h2>Agita og Bjørn</h2>
       <h3>Agita Egelandsdal <span class="ab5v-role">Billedkunstner, kunstpedagog og daglig leder</span></h3>
-      <p>Agita har hjulpet hundrevis av voksne med å realisere maledrømmen sin. Hennes spesialitet er å se kunstneren i deg, og vekke den til live.</p>
+      <p>Har hjulpet hundrevis av voksne med å realisere maledrømmen sin.</p>
       <h3>Bjørn Egelandsdal <span class="ab5v-role">Billedkunstner og akryl-ekspert</span></h3>
-      <p>45 års erfaring som billedkunstner. Bjørn ser tydelig hva du kan gjøre bedre med bildene dine, og viser deg hvordan.</p>
+      <p>45 års erfaring. Ser tydelig hva du kan gjøre bedre, og viser deg hvordan.</p>
     </div>
   </div>
 </section>
 
 <section class="ab5v-final">
   <div class="ab5v-wrap">
-    <h2>Se Agita blande det <em>foran deg</em></h2>
+    <h2>Hvorfor blir fargene <em>grumsete?</em></h2>
     <a class="ab5v-btn" href="#ab5v-form">Se videoen gratis</a>
   </div>
 </section>

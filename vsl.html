@@ -11,6 +11,7 @@
   Before going live:
     1. Replace VIMEO_ID with the Vimeo id of the VSL (private, download off).
     2. Replace KARTRA_CHECKOUT_URL (card) and CHECKOUTJOY_URL (Vipps) with the January checkout links.
+    3. Upload the two images in img/ to Kartra and replace the img/ paths with their Kartra URLs.
   Pixel events (only if the Meta pixel is on the page): VideoProgress 25/50/75/95, ViewOffer once, ClickPay per button.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,16 +94,12 @@ body{margin:0}
 /* before / after */
 .ab5v-ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);max-width:900px;margin:0 auto;align-items:start}
 .ab5v-ba figure{margin:0}
+.ab5v-ba img{aspect-ratio:4/5;object-fit:cover}
 .ab5v-ba figcaption{margin-top:var(--s4);text-align:center}
 .ab5v-ba figcaption b{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:var(--s1) var(--s3);border-radius:999px;background:#e4e1da;color:var(--ink)}
 .ab5v-ba figure:last-child figcaption b{background:var(--navy);color:var(--white)}
 .ab5v-ba figcaption span{display:block;color:var(--muted);font-size:15px;margin-top:var(--s2)}
 
-/* gets */
-.ab5v-gets{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
-.ab5v-gets li{background:var(--white);border-radius:var(--r);padding:var(--s5);box-shadow:var(--card);border-top:4px solid var(--sun)}
-.ab5v-gets b{display:block;color:var(--navy);font-size:18px;margin-bottom:var(--s1)}
-.ab5v-gets span{color:var(--muted);font-size:16px}
 
 /* method + days on navy */
 .ab5v-navy{background:var(--navy);color:#e6eaf1}
@@ -113,7 +110,6 @@ body{margin:0}
 .ab5v-steps li{display:flex;gap:var(--s4);align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:var(--s4) var(--s5);counter-increment:st}
 .ab5v-steps li::before{content:counter(st);flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-content:center;background:var(--sun);color:var(--btn-ink);font-weight:800;font-size:18px}
 .ab5v-steps b{color:var(--white)}
-.ab5v-steps-end{max-width:640px;margin:var(--s6) auto 0;text-align:center;font-size:18px;color:var(--white);font-weight:600}
 .ab5v-days{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin-top:var(--s9)}
 .ab5v-day{background:var(--white);color:var(--ink);border-radius:var(--r);padding:var(--s6) var(--s5)}
 .ab5v-day__when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2)}
@@ -166,6 +162,10 @@ body{margin:0}
 .ab5v-person b{display:block;color:var(--navy)}
 .ab5v-person span{color:var(--muted);font-size:14px}
 
+.ab5v-feature{max-width:520px;margin:0 auto var(--s8)}
+.ab5v-feature figcaption{text-align:center;margin-top:var(--s4);color:var(--muted);font-size:15px}
+.ab5v-feature figcaption b{display:block;color:var(--navy);font-size:18px}
+
 /* faq */
 .ab5v-faq{max-width:780px;margin:0 auto;display:grid;gap:var(--s3)}
 .ab5v-faq details{background:var(--white);border-radius:var(--r);padding:0 var(--s5);box-shadow:0 12px 30px -26px rgba(36,56,79,.6)}
@@ -190,7 +190,7 @@ body{margin:0}
 @media (max-width:900px){
   .ab5v-offer,.ab5v-duo,.ab5v-pd{grid-template-columns:1fr;gap:var(--s6)}
   .ab5v-offer img{aspect-ratio:5/4}
-  .ab5v-inside,.ab5v-gets,.ab5v-days,.ab5v-quotes{grid-template-columns:1fr}
+  .ab5v-inside,.ab5v-days,.ab5v-quotes{grid-template-columns:1fr}
   .ab5v-wall{grid-template-columns:repeat(2,1fr)}
   .ab5v-days{margin-top:var(--s8)}
 }
@@ -237,12 +237,12 @@ body{margin:0}
   <div class="ab5v-wrap ab5v-narrow">
     <span class="ab5v-kicker">Din gratis video</span>
     <h1>Hvorfor blir fargene grumsete? Se Agita blande det <em>foran deg</em></h1>
-    <p class="ab5v-watch__lead">Så fint at du er her. Finn en god stol, ta gjerne en kopp kaffe, og legg bort telefonen. Videoen tar rundt 25 minutter.</p>
+    <p class="ab5v-watch__lead">Finn en god stol og en kopp kaffe. Videoen tar rundt 25 minutter.</p>
     <div class="ab5v-framed"><div class="ab5v-video" id="ab5v-video" data-vimeo-id="VIMEO_ID"></div></div>
     <ul class="ab5v-inside" aria-label="I videoen ser du">
-      <li>Hvorfor fargene blir grumsete, selv når du gjør som du har lært</li>
-      <li>De fem AB5-stegene, fra hvitt lerret til ferdig maleri</li>
-      <li>Hvordan du kan male sammen med oss tre kvelder i januar</li>
+      <li>Hvorfor fargene blir grumsete</li>
+      <li>De fem AB5-stegene</li>
+      <li>Tre kvelder med vintermaleri</li>
     </ul>
   </div>
 </section>
@@ -254,7 +254,7 @@ body{margin:0}
     <div>
       <span class="ab5v-kicker">3-dagers workshop · 18.–20. januar</span>
       <h2>Fra kjedelig foto til <em>vakkert maleri</em></h2>
-      <p class="ab5v-offer__sub">3 kvelder som tar deg fra «jeg får det aldri til» til «Å, JEG klarte det!». Du maler et vinterlandskap du tør å vise fram.</p>
+      <p class="ab5v-offer__sub">Fra «jeg får det aldri til» til «Å, JEG klarte det!»</p>
       <ul class="ab5v-facts">
         <li><svg width="18" height="18"><use href="#ab5v-i-cal"/></svg>Man–ons 18.–20. januar</li>
         <li><svg width="18" height="18"><use href="#ab5v-i-clock"/></svg>Kl. 19:00</li>
@@ -270,24 +270,23 @@ body{margin:0}
   <div class="ab5v-wrap">
     <div class="ab5v-head">
       <h2>Kjenner du dette?</h2>
-      <p>Du prøver å male et vinterlandskap, men resultatet blir …</p>
-    </div>
+          </div>
     <div class="ab5v-pd">
       <div class="ab5v-panel">
         <ul class="ab5v-marks ab5v-marks--no">
-          <li>Flatt som en pannekake. Det ser ikke «ekte» ut.</li>
-          <li>Skogen blir bare mørk. Ingen følelse av rom.</li>
-          <li>Snøen ser ut som hvit maling, ikke magisk vinterlys.</li>
-          <li>Du sitter igjen og tenker: «Hvorfor blir MINE så stygge når andre får det til?»</li>
+          <li>Flatt som en pannekake</li>
+          <li>Skogen blir bare mørk</li>
+          <li>Snøen ser ut som hvit maling</li>
+          <li>«Hvorfor blir MINE så stygge?»</li>
         </ul>
       </div>
       <div class="ab5v-panel">
         <h3>Hva om du kunne male:</h3>
         <ul class="ab5v-marks ab5v-marks--yes">
-          <li>Et vinterlandskap som ser ekte ut, hvor du nesten kan føle kulden</li>
-          <li>Snø som lyser, ikke bare hvit maling</li>
-          <li>Trær som står der, ikke bare grønne streker</li>
-          <li>Et maleri du tør å henge opp, og som andre spør: «Har DU malt det?»</li>
+          <li>Et vinterlandskap som ser ekte ut</li>
+          <li>Snø som lyser</li>
+          <li>Trær som står der</li>
+          <li>Et maleri du tør å henge opp</li>
         </ul>
       </div>
     </div>
@@ -303,28 +302,14 @@ body{margin:0}
     </div>
     <div class="ab5v-ba">
       <figure>
-        <div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/1141669973548E6CD98DD-16CB-4241-A470-4B02AE5F9A19_1_201_a.jpeg" alt="Før: et flatt vinterbilde med grantrær og elv"></div>
-        <figcaption><b>Før</b><span>Flatt og kjedelig. Ingen dybde.</span></figcaption>
+        <div class="ab5v-framed"><img loading="lazy" src="img/for-amatormaleri.jpg" alt="Før: et flatt, grått vinterbilde med grantre og elv"></div>
+        <figcaption><b>Før</b><span>Flatt, ingen dybde</span></figcaption>
       </figure>
       <figure>
         <div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/745662910708Kartra_Page_Assets__21_.png" alt="Etter: Agitas levende vintermaleri med lys og dybde"></div>
-        <figcaption><b>Etter</b><span>Levende maleri. Dybde og fargeharmoni.</span></figcaption>
+        <figcaption><b>Etter</b><span>Lys, dybde og fargeharmoni</span></figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<section class="ab5v-sec ab5v-sec--white ab5v-reveal">
-  <div class="ab5v-wrap">
-    <div class="ab5v-head"><h2>På denne workshopen får du</h2></div>
-    <ul class="ab5v-gets">
-      <li><b>Male et vinterlandskap du tør å henge opp</b><span>Fra start til slutt på 3 dager.</span></li>
-      <li><b>Forstå hvorfor maleriet ditt blir flatt</b><span>Og hva du skal gjøre annerledes.</span></li>
-      <li><b>Lære 5 steg som fungerer på alle malerier</b><span>Ikke bare dette ene.</span></li>
-      <li><b>Få svar på spørsmålene dine</b><span>Direkte fra Bjørn mens vi maler.</span></li>
-      <li><b>Se nøyaktig hvilke farger vi bruker</b><span>Og i hvilken rekkefølge.</span></li>
-      <li><b>Male hjemme fra stua</b><span>Live på Zoom. Du trenger ikke reise noe sted.</span></li>
-    </ul>
   </div>
 </section>
 
@@ -333,8 +318,7 @@ body{margin:0}
     <div class="ab5v-head">
       <span class="ab5v-kicker">AB5-malemetoden</span>
       <h2>5 steg som forvandler flate bilder</h2>
-      <p>De fleste hobbymalere starter feil. De begynner med detaljer, farger, pensler … Men det finnes en eksakt rekkefølge.</p>
-    </div>
+          </div>
     <ol class="ab5v-steps">
       <li><span><b>Steg 1:</b> Hemmeligheten som gjør alt lettere, før du tar i en eneste farge</span></li>
       <li><span><b>Steg 2:</b> Hvorfor 90 % av nybegynnere hopper over DET viktigste</span></li>
@@ -342,7 +326,6 @@ body{margin:0}
       <li><span><b>Steg 4:</b> Trikset som gir dybde (hint: det er ikke mer maling)</span></li>
       <li><span><b>Steg 5:</b> De siste 3 penselstrøkene som gjør at folk sier «WOW»</span></li>
     </ol>
-    <p class="ab5v-steps-end">Disse 5 stegene er forskjellen mellom «ok» og «jeg vil henge det opp».</p>
 
     <div class="ab5v-days">
       <article class="ab5v-day">
@@ -386,9 +369,9 @@ body{margin:0}
       <span class="ab5v-kicker">Dine instruktører</span>
       <h2>70 års kunsterfaring <em>sammen</em></h2>
       <h3>Agita Egelandsdal <span class="ab5v-role">Billedkunstner, kunstpedagog og CEO</span></h3>
-      <p>Agita har hjulpet hundrevis av voksne med å realisere sin maledrøm. Med sin unike metode, AB5, inspirerer hun, underviser og viser veien fra nybegynner til kunstner som selger sine bilder. Agitas spesialitet: å se din unike kunstner og vekke den til live.</p>
+      <p>Har hjulpet hundrevis av voksne med å realisere maledrømmen sin. Spesialitet: å se din unike kunstner og vekke den til live.</p>
       <h3>Bjørn Egelandsdal <span class="ab5v-role">Billedkunstner og akryl-ekspert</span></h3>
-      <p>45 års erfaring som billedkunstner. Bjørn er ekspert på akrylmaling i ekspresjonistisk stil og brenner for uttrykk og følelser i maleriet. Bjørns superkraft: han ser tydelig hva du kan gjøre bedre med dine bilder, og viser deg hvordan.</p>
+      <p>45 års erfaring. Superkraft: ser tydelig hva du kan gjøre bedre, og viser deg hvordan.</p>
     </div>
   </div>
 </section>
@@ -416,12 +399,9 @@ body{margin:0}
         <li><svg><use href="#ab5v-i-check"/></svg>3 live workshops med Agita og Bjørn (70 års kunsterfaring)</li>
         <li><svg><use href="#ab5v-i-check"/></svg>Et ferdig vinterlandskap du tør å henge opp</li>
         <li><svg><use href="#ab5v-i-check"/></svg>AB5-malemetoden: 5 steg du kan bruke resten av livet</li>
-        <li><svg><use href="#ab5v-i-check"/></svg>Grunnprinsipper for å male med ulike verktøy</li>
         <li><svg><use href="#ab5v-i-check"/></svg>Vår enkle fargeblandingsmetode</li>
-        <li><svg><use href="#ab5v-i-check"/></svg>Kunstnerisk mindset for å lykkes med kunsten din</li>
         <li><svg><use href="#ab5v-i-check"/></svg>Svar på spørsmålene dine underveis</li>
         <li><svg><use href="#ab5v-i-check"/></svg>Komplett materialliste, alt du trenger</li>
-        <li><svg><use href="#ab5v-i-check"/></svg>Dine personlige kunstneriske mål for 2027, så du kan vokse med kunsten din</li>
       </ul>
       <div class="ab5v-total">
         <p>Samme workshop ville kostet 3 500 kr til full pris.</p>
@@ -442,6 +422,10 @@ body{margin:0}
       <span class="ab5v-kicker">Elever hos AB5 Kunstskole</span>
       <h2>Se hva elevene våre <em>har oppnådd</em></h2>
     </div>
+    <figure class="ab5v-feature">
+      <div class="ab5v-framed"><img loading="lazy" src="img/elev-nina-vintermotiv.jpg" alt="Vintermaleri av eleven Nina Fagereng: snødekt gran ved en elv"></div>
+      <figcaption><b>Malt av Nina Fagereng</b>Elev hos AB5 Kunstskole. Samme motiv som på workshopen.</figcaption>
+    </figure>
     <div class="ab5v-wall">
       <figure><div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/1093144368629Lone_Breiseth.jpg" alt="Vintermaleri av Lone Breiseth"></div><figcaption>Lone Breiseth</figcaption></figure>
       <figure><div class="ab5v-framed"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/484558155200Nina_Ivanova_Bradova_2025.jpg" alt="Maleri av Nina Bradova"></div><figcaption>Nina Bradova</figcaption></figure>
@@ -453,19 +437,19 @@ body{margin:0}
 
     <div class="ab5v-quotes">
       <figure class="ab5v-quote">
-        <blockquote>«Takk, stor takk til AB5 skole! Jeg har fått enormt gnist og vinger etter at jeg begynte her. Har vært i en 17 års pause, syk og deprimert, så begynte jeg hos Agita og Bjørn. Ved å få plan, hjelp, kunnskap har jeg gått fram, med selvtillit og ikke minst enorm glede av å male. Jeg må male hver dag nå, klarer ikke å la være den gleden. Til og med er jeg frisk nå!»</blockquote>
+        <blockquote>«Har vært i en 17 års pause, syk og deprimert, så begynte jeg hos Agita og Bjørn. […] Jeg må male hver dag nå, klarer ikke å la være den gleden.»</blockquote>
         <figcaption class="ab5v-person"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/13713235065Kartra_Page_Assets__49_.png" alt=""><div><b>Nina Bradova</b><span>Elev hos AB5</span></div></figcaption>
       </figure>
       <figure class="ab5v-quote">
-        <blockquote>«Jeg var usikker på om dette kurset var noe for meg, men det viste seg å være et veldig godt valg. Gjennom kurset har jeg blitt mye tryggere på verdier, lys og skygge, fokuspunkt og billedoppbygging. […] Agita og Bjørn skaper et trygt, inspirerende og avslappet læringsmiljø.»</blockquote>
+        <blockquote>«Jeg var usikker på om dette kurset var noe for meg, men det viste seg å være et veldig godt valg.»</blockquote>
         <figcaption class="ab5v-person"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/380576302462Kartra_Page_Assets__44_.png" alt=""><div><b>Turid Vedde Gulbrandsen</b><span>Elev hos AB5</span></div></figcaption>
       </figure>
       <figure class="ab5v-quote">
-        <blockquote>«Komposisjon var alltid mitt problem. Nå vet jeg nøyaktig hvordan jeg skal bygge et bilde. Takk for at dere deler deres 45 års erfaring!»</blockquote>
+        <blockquote>«Komposisjon var alltid mitt problem. Nå vet jeg nøyaktig hvordan jeg skal bygge et bilde.»</blockquote>
         <figcaption class="ab5v-person"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/903982776119Kartra_Page_Assets__51_.png" alt=""><div><b>Synneve Busengdal</b><span>Elev hos AB5</span></div></figcaption>
       </figure>
       <figure class="ab5v-quote">
-        <blockquote>«Kurset var utrolig lærerikt. Jeg kunne lite fra tidligere og fikk aldri helt til det jeg ønsket. Nå har jeg fått verktøy som gjør at jeg kan jobbe videre på egen hånd. Framgangsmetoden AB5 er genial – planen er klar, og det er bare å male.»</blockquote>
+        <blockquote>«Framgangsmetoden AB5 er genial – planen er klar, og det er bare å male.»</blockquote>
         <figcaption class="ab5v-person"><img loading="lazy" src="https://d11n7da8rpqbjy.cloudfront.net/kunstpalett/340689131225Kartra_Page_Assets__48_.png" alt=""><div><b>Liv Rigmor Sølland</b><span>Elev hos AB5</span></div></figcaption>
       </figure>
     </div>
@@ -487,7 +471,7 @@ body{margin:0}
 <section class="ab5v-final ab5v-reveal">
   <div class="ab5v-wrap">
     <h2>Bli med, og endelig mal bilder du er stolt av</h2>
-    <p>18.–20. januar, online fra din egen stue. Vi gleder oss til å male sammen med deg.</p>
+    <p>Vi gleder oss til å male sammen med deg.</p>
     <a class="ab5v-btn" href="#betaling">Meld deg på nå – 249 kr</a>
     <p class="ab5v-when">Man–ons 18.–20. januar · kl. 19:00 · Live på Zoom</p>
   </div>
