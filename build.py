@@ -24,7 +24,8 @@ HEAD = """<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
 <title>{title}</title></head><body>
 """
 
-shutil.copytree(SRC / "img", OUT / "img", dirs_exist_ok=True)
+if (SRC / "img").exists():
+    shutil.copytree(SRC / "img", OUT / "img", dirs_exist_ok=True)
 for out, embed, label, _ in PAGES:
     (OUT / out).write_text(HEAD.format(title=f"AB5 · {label}") + (SRC / embed).read_text() + "\n</body></html>\n")
 
