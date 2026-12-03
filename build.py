@@ -11,12 +11,16 @@ SRC = pathlib.Path.home() / "agita-project/pages/vsl-jan-2027"
 OUT = pathlib.Path(__file__).parent
 ADS_URL = "https://haphuongharley-wq.github.io/agita-ads-review/"
 
-# (file in this site, embed in SRC, tab label, one-line description)
+EMAILS = pathlib.Path.home() / "agita-project/emails/jan27-registrant-kartra"
+
+# (file in this site, embed in SRC or None if the file is copied as is, tab label, one-line description)
 PAGES = [
     ("registrering.html", "registrering-embed.html", "Registreringsside",
      "Siden folk kommer til fra annonsene. Kun gratisvideoen, ingen pris eller workshop."),
     ("vsl.html", "vsl-embed.html", "VSL-side",
      "Etter påmelding. Øverst bare videoen. Tilbudet ligger under og glir inn når man scroller ned."),
+    ("email/index.html", None, "E-poster",
+     "Til påmeldte som ikke har kjøpt: 5 e-poster etter påmelding, 7 på faste datoer til workshopen. Stopper når noen kjøper."),
 ]
 
 HEAD = """<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
@@ -26,7 +30,12 @@ HEAD = """<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
 
 if (SRC / "img").exists():
     shutil.copytree(SRC / "img", OUT / "img", dirs_exist_ok=True)
+(OUT / "email").mkdir(exist_ok=True)
+shutil.copy(EMAILS / "preview-alle.html", OUT / "email/index.html")
+shutil.copytree(EMAILS / "banners", OUT / "email/banners", dirs_exist_ok=True)
 for out, embed, label, _ in PAGES:
+    if embed is None:
+        continue
     (OUT / out).write_text(HEAD.format(title=f"AB5 · {label}") + (SRC / embed).read_text() + "\n</body></html>\n")
 
 tabs = "".join(
@@ -36,7 +45,7 @@ first = PAGES[0]
 
 index = f"""<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>AB5 januar 2027: sider til godkjenning</title>
+<title>AB5 januar 2027: sider og e-poster til godkjenning</title>
 <style>
 :root{{--bg:#F7F3EA;--ink:#2C3550;--muted:#5A5F6E;--accent:#C8664A;color-scheme:light}}
 *{{box-sizing:border-box}}
@@ -65,8 +74,8 @@ iframe{{width:100%;height:100%;min-height:70vh;border:1px solid #D5CDBB;border-r
 @media (prefers-reduced-motion:reduce){{iframe{{transition:none}}}}
 </style></head><body>
 <header><div class="wrap">
-<h1>Sider, januar 2027</h1>
-<p>AB5 Kunstskole. Sidene i den nye trakten, til godkjenning. Video, betalingslenker og skjema kobles til i Kartra.</p>
+<h1>Sider og e-poster, januar 2027</h1>
+<p>AB5 Kunstskole. Sidene og e-postene i den nye trakten, til godkjenning. Video, betalingslenker og skjema kobles til i Kartra.</p>
 <nav role="tablist">{tabs}<a href="{ADS_URL}" target="_blank" rel="noopener">Annonser ↗</a></nav>
 </div></header>
 <div class="wrap bar"><p id="desc">{first[3]}</p>
@@ -78,14 +87,14 @@ var view=document.getElementById('view'),open=document.getElementById('open'),de
 function show(btn){{
   document.querySelectorAll('[role=tab]').forEach(function(b){{b.setAttribute('aria-selected',b===btn)}});
   view.src=btn.dataset.src;open.href=btn.dataset.src;desc.textContent=btn.dataset.desc;
-  history.replaceState(null,'','#'+btn.dataset.src.replace('.html',''));
+  history.replaceState(null,'','#'+btn.dataset.src.replace('.html','').replace('/index',''));
 }}
 document.querySelectorAll('[role=tab]').forEach(function(b){{b.addEventListener('click',function(){{show(b)}})}});
 document.querySelectorAll('[data-w]').forEach(function(b){{b.addEventListener('click',function(){{
   document.querySelectorAll('[data-w]').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});
   stage.classList.toggle('phone',b.dataset.w==='phone');
 }})}});
-var start=document.querySelector('[data-src="'+location.hash.slice(1)+'.html"]');if(start)show(start);
+var h=location.hash.slice(1),start=document.querySelector('[data-src="'+h+'.html"],[data-src="'+h+'/index.html"]');if(start)show(start);
 </script>
 </body></html>
 """
