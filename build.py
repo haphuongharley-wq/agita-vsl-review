@@ -20,7 +20,7 @@ PAGES = [
     ("vsl.html", "vsl-embed.html", "VSL-side",
      "Etter påmelding. Øverst bare videoen. Tilbudet ligger under og glir inn når man scroller ned."),
     ("email/index.html", None, "E-poster",
-     "Til påmeldte som ikke har kjøpt: 5 e-poster etter påmelding, 7 på faste datoer til workshopen. Stopper når noen kjøper."),
+     "Til påmeldte som ikke har kjøpt: videoen med en gang, så 6 e-poster fra ti dager før workshopen. Uten datoer, brukes i hver runde. Stopper når noen kjøper."),
 ]
 
 HEAD = """<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
