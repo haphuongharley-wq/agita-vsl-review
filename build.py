@@ -21,7 +21,12 @@ PAGES = [
      "Etter påmelding. Øverst bare videoen. Tilbudet ligger under og glir inn når man scroller ned."),
     ("email/index.html", None, "E-poster",
      "Til påmeldte som ikke har kjøpt: videoen med en gang, så 6 e-poster fra ti dager før workshopen. Uten datoer, brukes i hver runde. Stopper når noen kjøper."),
+    ("epost-kjopere/index.html", None, "Påminnelser kjøpere",
+     "Til dem som har kjøpt billett: 21 e-poster fra kjøp til siste kveld 20. januar. Tilpasset fra novembersekvensen, uten Zoom, materialliste og gratis opptak."),
+    ("epost-kurs/index.html", None, "Salg av kurset",
+     "Etter workshopen: 11 e-poster som selger Kunsten å male, til dørene stenger mandag 25. januar kl. 23:59. Tilbudet er novembertallene."),
 ]
+WORKSHOP_EMAILS = pathlib.Path.home() / "agita-project/emails/jan27-workshop-kartra"
 
 HEAD = """<!DOCTYPE html><html lang="no"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -33,6 +38,10 @@ if (SRC / "img").exists():
 (OUT / "email").mkdir(exist_ok=True)
 shutil.copy(EMAILS / "preview-alle.html", OUT / "email/index.html")
 shutil.copytree(EMAILS / "banners", OUT / "email/banners", dirs_exist_ok=True)
+for series in ("kjopere", "kurs"):
+    (OUT / f"epost-{series}").mkdir(exist_ok=True)
+    shutil.copy(WORKSHOP_EMAILS / series / "preview-alle.html", OUT / f"epost-{series}/index.html")
+    shutil.copytree(WORKSHOP_EMAILS / series / "banners", OUT / f"epost-{series}/banners", dirs_exist_ok=True)
 for out, embed, label, _ in PAGES:
     if embed is None:
         continue
