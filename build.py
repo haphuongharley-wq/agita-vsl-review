@@ -24,7 +24,7 @@ PAGES = [
     ("epost-kjopere/index.html", None, "Påminnelser kjøpere",
      "Til dem som har kjøpt billett: 21 e-poster fra kjøp til siste kveld 20. januar. Tilpasset fra novembersekvensen, uten Zoom, materialliste og gratis opptak."),
     ("epost-kurs/index.html", None, "Salg av kurset",
-     "Etter workshopen: 11 e-poster som selger Kunsten å male, til dørene stenger mandag 25. januar kl. 23:59. Tilbudet er novembertallene."),
+     "Etter workshopen: 11 e-poster som selger Kunsten å male, til dørene stenger mandag 25. januar kl. 23:59. Bonusene følger de to salgssidene: kveldsbonus bare den siste kvelden, så 8 bonuser."),
 ]
 WORKSHOP_EMAILS = pathlib.Path.home() / "agita-project/emails/jan27-workshop-kartra"
 
